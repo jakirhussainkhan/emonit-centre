@@ -216,6 +216,14 @@
     color: #fff;
     border-color: rgba(124, 109, 255, .45);
   }
+
+  .team-img {
+    filter: grayscale(1) contrast(1.02);
+  }
+
+  .group:hover .team-img {
+    filter: grayscale(0);
+  }
 }
 
 @layer base {

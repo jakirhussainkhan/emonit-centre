@@ -4,6 +4,7 @@ import Navbar from './components/layout/Navbar'
 import PlaceholderBanner from './components/layout/PlaceholderBanner'
 import Hero from './components/sections/Hero'
 import ServicesSection from './components/sections/ServicesSection'
+import TeamSection from './components/sections/TeamSection'
 
 export default function App() {
   return (
@@ -14,6 +15,7 @@ export default function App() {
       <main className="relative z-10">
         <Hero />
         <ServicesSection />
+        <TeamSection />
       </main>
       <Footer />
     </>

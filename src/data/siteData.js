@@ -23,6 +23,12 @@
  * @property {string} sections.services.emphasis
  * @property {string} sections.services.titlePost
  * @property {string} sections.services.description
+ * @property {Object} sections.team
+ * @property {string} sections.team.eyebrow
+ * @property {string} sections.team.titlePre
+ * @property {string} sections.team.emphasis
+ * @property {string} sections.team.titlePost
+ * @property {string} sections.team.description
  * @property {'placeholder' | 'final'} status
  */
 
@@ -60,6 +66,14 @@ export const siteData = {
       titlePost: '.',
       description:
         'Four disciplines, one senior team. We plug in where it matters and ship work that keeps performing long after launch.',
+    },
+    team: {
+      eyebrow: '03 — Our Team',
+      titlePre: 'The people behind the ',
+      emphasis: 'pixels',
+      titlePost: '.',
+      description:
+        'Small by design. Every project is led by the same senior people who do the work — no handoffs to the B-team.',
     },
   },
   status: 'placeholder',
