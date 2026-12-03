@@ -177,6 +177,45 @@
   .btn-primary:active {
     transform: translateY(0);
   }
+
+  .spot {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .spot::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(124, 109, 255, .16), transparent 65%);
+    opacity: 0;
+    transition: opacity .45s ease;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .spot:hover::before {
+    opacity: 1;
+  }
+
+  .icon-box {
+    display: grid;
+    place-items: center;
+    height: 44px;
+    width: 44px;
+    border-radius: 12px;
+    color: #CFC8FF;
+    background: linear-gradient(160deg, rgba(124, 109, 255, .18), rgba(77, 225, 255, .06));
+    border: 1px solid rgba(255, 255, 255, .09);
+    transition: transform .4s cubic-bezier(.2, .7, .2, 1), color .4s ease, border-color .4s ease;
+  }
+
+  .group:hover .icon-box {
+    transform: translateY(-2px) rotate(-4deg);
+    color: #fff;
+    border-color: rgba(124, 109, 255, .45);
+  }
 }
 
 @layer base {

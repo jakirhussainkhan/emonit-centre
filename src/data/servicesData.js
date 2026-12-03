@@ -23,7 +23,7 @@ export const servicesData = [
     order: '02',
     title: 'Placeholder Service 02',
     description: 'Placeholder description — replace before launch.',
-    icon: 'layers',
+    icon: 'monitor',
     status: 'placeholder',
   },
   {
@@ -31,7 +31,7 @@ export const servicesData = [
     order: '03',
     title: 'Placeholder Service 03',
     description: 'Placeholder description — replace before launch.',
-    icon: 'layers',
+    icon: 'code',
     status: 'placeholder',
   },
   {
@@ -39,7 +39,7 @@ export const servicesData = [
     order: '04',
     title: 'Placeholder Service 04',
     description: 'Placeholder description — replace before launch.',
-    icon: 'layers',
+    icon: 'chart',
     status: 'placeholder',
   },
 ]

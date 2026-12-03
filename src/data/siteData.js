@@ -16,6 +16,13 @@
  * @property {string} hero.primaryCta
  * @property {string} hero.secondaryCta
  * @property {string} hero.microCopy
+ * @property {Object} sections
+ * @property {Object} sections.services
+ * @property {string} sections.services.eyebrow
+ * @property {string} sections.services.titlePre
+ * @property {string} sections.services.emphasis
+ * @property {string} sections.services.titlePost
+ * @property {string} sections.services.description
  * @property {'placeholder' | 'final'} status
  */
 
@@ -44,6 +51,16 @@ export const siteData = {
     primaryCta: 'Get in touch',
     secondaryCta: 'Meet the team',
     microCopy: 'Placeholder micro-copy',
+  },
+  sections: {
+    services: {
+      eyebrow: '02 — Services',
+      titlePre: 'Capabilities built for ',
+      emphasis: 'ambition',
+      titlePost: '.',
+      description:
+        'Four disciplines, one senior team. We plug in where it matters and ship work that keeps performing long after launch.',
+    },
   },
   status: 'placeholder',
 }
