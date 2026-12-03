@@ -95,13 +95,7 @@
   }
 
   .nav-inner {
-    transition: background-color .4s ease, border-color .4s ease, box-shadow .4s ease, padding .4s ease;
-  }
-
-  .nav-inner.nav-scrolled {
-    background-color: rgba(8, 8, 16, .72);
-    border-color: rgba(255, 255, 255, .1);
-    box-shadow: 0 24px 60px -34px rgba(0, 0, 0, .95);
+    transition: background-color .4s ease, border-color .4s ease, box-shadow .4s ease;
   }
 
   .nav-link {

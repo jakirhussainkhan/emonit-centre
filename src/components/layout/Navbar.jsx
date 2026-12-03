@@ -30,7 +30,11 @@ export default function Navbar() {
     <header className="fixed inset-x-0 top-0 z-50">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div
-          className={`nav-inner mt-4 flex items-center justify-between rounded-2xl border border-white/[0.06] bg-white/[0.02] px-4 py-3 backdrop-blur-xl sm:px-5 ${scrolled ? 'nav-scrolled' : ''}`}
+          className={`nav-inner mt-4 flex items-center justify-between rounded-2xl border px-4 py-3 backdrop-blur-xl sm:px-5 ${
+            scrolled
+              ? 'bg-[rgba(8,8,16,0.72)] border-white/10 shadow-[0_24px_60px_-34px_rgba(0,0,0,0.95)]'
+              : 'bg-white/[0.02] border-white/[0.06]'
+          }`}
         >
           <a href="#top" aria-label={`${siteData.name} — home`} className="group flex items-center gap-3">
             <span className="relative grid h-9 w-9 place-items-center rounded-[11px] bg-gradient-to-br from-[#9C8DFF] to-[#4DE1FF] shadow-[0_8px_24px_-8px_rgba(124,109,255,.8)] transition-transform duration-500 group-hover:rotate-6">
