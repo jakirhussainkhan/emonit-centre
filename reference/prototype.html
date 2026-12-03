@@ -1,0 +1,995 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Emon IT Centre — Digital Product Studio</title>
+  <meta name="description" content="Emon IT Centre is an independent design and engineering studio building high-performance brands, websites, and digital products for ambitious teams." />
+  <meta name="theme-color" content="#05050A" />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%237C6DFF'/%3E%3Ccircle cx='16' cy='16' r='7.5' fill='none' stroke='%2305050A' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%2305050A'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind (Play CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    document.documentElement.classList.add('js');
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#05050A',
+            panel: '#0A0A12',
+            accent: { DEFAULT: '#7C6DFF', soft: '#A99CFF' },
+            neon: '#4DE1FF'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Sora', 'Inter', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'Georgia', 'serif']
+          },
+          // Extra opacity steps used throughout the UI
+          opacity: {
+            8: '0.08', 12: '0.12', 15: '0.15', 18: '0.18', 22: '0.22',
+            35: '0.35', 45: '0.45', 55: '0.55', 65: '0.65', 85: '0.85'
+          },
+          keyframes: {
+            marquee: {
+              '0%': { transform: 'translateX(0)' },
+              '100%': { transform: 'translateX(-50%)' }
+            },
+            floaty: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-16px)' }
+            },
+            spinSlow: {
+              '0%': { transform: 'rotate(0deg)' },
+              '100%': { transform: 'rotate(360deg)' }
+            }
+          },
+          animation: {
+            marquee: 'marquee 38s linear infinite',
+            floaty: 'floaty 9s ease-in-out infinite',
+            'spin-slow': 'spinSlow 40s linear infinite'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ---------- Base ---------- */
+    :root {
+      --accent: #7C6DFF;
+      --accent-2: #4DE1FF;
+    }
+    html { -webkit-text-size-adjust: 100%; }
+    body { background-color: #05050A; }
+
+    ::selection { background: #7C6DFF; color: #05050A; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: #05050A; }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(#2a2650, #15132a);
+      border-radius: 99px;
+      border: 2px solid #05050A;
+    }
+    ::-webkit-scrollbar-thumb:hover { background: #3b3475; }
+
+    /* ---------- Ambient background ---------- */
+    .aurora {
+      background:
+        radial-gradient(55% 42% at 50% -6%, rgba(124, 109, 255, .22), transparent 70%),
+        radial-gradient(36% 34% at 88% 8%, rgba(77, 225, 255, .10), transparent 70%),
+        radial-gradient(42% 40% at 6% 55%, rgba(124, 109, 255, .09), transparent 70%),
+        radial-gradient(30% 30% at 70% 92%, rgba(77, 225, 255, .06), transparent 70%);
+    }
+    .gridlines {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, .045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, .045) 1px, transparent 1px);
+      background-size: 72px 72px;
+      -webkit-mask-image: radial-gradient(ellipse 75% 55% at 50% 0%, #000 5%, transparent 72%);
+      mask-image: radial-gradient(ellipse 75% 55% at 50% 0%, #000 5%, transparent 72%);
+      opacity: .6;
+    }
+    .noise {
+      opacity: .035;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+    }
+    #glow {
+      background: radial-gradient(circle, rgba(124, 109, 255, .13), transparent 62%);
+      filter: blur(18px);
+      opacity: 0;
+      transition: opacity .6s ease;
+      will-change: transform;
+    }
+
+    /* ---------- Surfaces ---------- */
+    .glass {
+      background: linear-gradient(180deg, rgba(255, 255, 255, .055), rgba(255, 255, 255, .015));
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, .08);
+    }
+    .glow-border { position: relative; }
+    .glow-border::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(150deg, rgba(255, 255, 255, .22), rgba(124, 109, 255, .35) 38%, rgba(77, 225, 255, .18) 62%, transparent 85%);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: .8;
+    }
+
+    /* Mouse-following spotlight on cards */
+    .spot { position: relative; isolation: isolate; }
+    .spot::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(124, 109, 255, .16), transparent 65%);
+      opacity: 0;
+      transition: opacity .45s ease;
+      pointer-events: none;
+      z-index: -1;
+    }
+    .spot:hover::before { opacity: 1; }
+
+    /* ---------- Type accents ---------- */
+    .text-shine {
+      background-image: linear-gradient(100deg, #CFC8FF 0%, #8B7CFF 42%, #4DE1FF 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* ---------- Buttons ---------- */
+    .btn-primary {
+      background-image: linear-gradient(100deg, #9C8DFF 0%, #7C6DFF 45%, #5CD8F5 100%);
+      color: #05050A;
+      box-shadow: 0 10px 34px -12px rgba(124, 109, 255, .75), inset 0 1px 0 rgba(255, 255, 255, .35);
+      transition: transform .3s cubic-bezier(.2, .7, .2, 1), box-shadow .3s ease, filter .3s ease;
+    }
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(100deg, transparent 25%, rgba(255, 255, 255, .65) 50%, transparent 75%);
+      transform: translateX(-130%);
+      transition: transform .8s cubic-bezier(.2, .7, .2, 1);
+      pointer-events: none;
+    }
+    .btn-primary:hover { filter: brightness(1.06); transform: translateY(-2px); box-shadow: 0 18px 44px -14px rgba(124, 109, 255, .9), inset 0 1px 0 rgba(255, 255, 255, .45); }
+    .btn-primary:hover::after { transform: translateX(130%); }
+    .btn-primary:active { transform: translateY(0); }
+
+    .icon-box {
+      display: grid;
+      place-items: center;
+      height: 44px;
+      width: 44px;
+      border-radius: 12px;
+      color: #CFC8FF;
+      background: linear-gradient(160deg, rgba(124, 109, 255, .18), rgba(77, 225, 255, .06));
+      border: 1px solid rgba(255, 255, 255, .09);
+      transition: transform .4s cubic-bezier(.2, .7, .2, 1), color .4s ease, border-color .4s ease;
+    }
+    .group:hover .icon-box {
+      transform: translateY(-2px) rotate(-4deg);
+      color: #fff;
+      border-color: rgba(124, 109, 255, .45);
+    }
+
+    /* ---------- Nav ---------- */
+    #navInner { transition: background-color .4s ease, border-color .4s ease, box-shadow .4s ease, padding .4s ease; }
+    #navInner.nav-scrolled {
+      background-color: rgba(8, 8, 16, .72);
+      border-color: rgba(255, 255, 255, .1);
+      box-shadow: 0 24px 60px -34px rgba(0, 0, 0, .95);
+    }
+    .nav-link { position: relative; }
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      height: 1px;
+      width: 100%;
+      background: linear-gradient(90deg, #7C6DFF, #4DE1FF);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .35s cubic-bezier(.2, .7, .2, 1);
+    }
+    .nav-link:hover::after { transform: scaleX(1); }
+
+    #mobileMenu {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height .45s cubic-bezier(.2, .7, .2, 1), opacity .3s ease;
+    }
+    #mobileMenu.open { max-height: 380px; opacity: 1; }
+
+    /* ---------- Form ---------- */
+    .field {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, .09);
+      background: rgba(255, 255, 255, .03);
+      padding: .85rem 1rem;
+      font-size: .925rem;
+      color: #fff;
+      outline: none;
+      transition: border-color .25s ease, background-color .25s ease, box-shadow .25s ease;
+    }
+    .field::placeholder { color: rgba(255, 255, 255, .3); }
+    .field:focus {
+      border-color: rgba(124, 109, 255, .6);
+      background: rgba(255, 255, 255, .05);
+      box-shadow: 0 0 0 4px rgba(124, 109, 255, .13);
+    }
+    select.field {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238b84b8' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      background-size: 1rem;
+      padding-right: 2.75rem;
+    }
+    select.field option { background: #0B0B14; color: #fff; }
+    .field:user-invalid { border-color: rgba(248, 113, 113, .6); }
+
+    /* ---------- Reveal-on-scroll ---------- */
+    html.js [data-reveal] {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity .9s cubic-bezier(.2, .7, .2, 1), transform .9s cubic-bezier(.2, .7, .2, 1);
+      transition-delay: var(--d, 0ms);
+      will-change: transform, opacity;
+    }
+    html.js [data-reveal].in { opacity: 1; transform: none; }
+
+    /* ---------- Misc ---------- */
+    .team-img { filter: grayscale(1) contrast(1.02); }
+    .group:hover .team-img { filter: grayscale(0); }
+
+    @keyframes spinReverse {
+      to { transform: rotate(-360deg); }
+    }
+    .spin-reverse { animation: spinReverse 26s linear infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .001ms !important;
+        scroll-behavior: auto !important;
+      }
+      html.js [data-reveal] { opacity: 1; transform: none; }
+      #glow { display: none; }
+    }
+  </style>
+  <noscript>
+    <style>[data-reveal] { opacity: 1 !important; transform: none !important; }</style>
+  </noscript>
+</head>
+
+<body id="top" class="relative min-h-screen overflow-x-hidden bg-ink font-sans text-white/70 antialiased">
+
+  <!-- ===== Ambient layers ===== -->
+  <div class="aurora pointer-events-none fixed inset-0 z-0" aria-hidden="true"></div>
+  <div class="gridlines pointer-events-none fixed inset-0 z-0" aria-hidden="true"></div>
+  <div id="glow" class="pointer-events-none fixed left-0 top-0 z-0 h-[540px] w-[540px] rounded-full" aria-hidden="true"></div>
+  <div class="noise pointer-events-none fixed inset-0 z-[80]" aria-hidden="true"></div>
+
+  <!-- ===== Navbar ===== -->
+  <header class="fixed inset-x-0 top-0 z-50">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div id="navInner" class="mt-4 flex items-center justify-between rounded-2xl border border-white/[0.06] bg-white/[0.02] px-4 py-3 backdrop-blur-xl sm:px-5">
+
+        <!-- Logo -->
+        <a href="#top" class="group flex items-center gap-3" aria-label="Emon IT Centre — home">
+          <span class="relative grid h-9 w-9 place-items-center rounded-[11px] bg-gradient-to-br from-[#9C8DFF] to-[#4DE1FF] shadow-[0_8px_24px_-8px_rgba(124,109,255,.8)] transition-transform duration-500 group-hover:rotate-6">
+            <svg viewBox="0 0 24 24" class="h-5 w-5 text-[#05050A]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="7.5" opacity=".35" />
+              <path d="M12 12 18.5 6.5" />
+              <circle cx="12" cy="12" r="2" fill="currentColor" stroke="none" />
+            </svg>
+          </span>
+          <span class="font-display text-[15px] font-semibold tracking-tight text-white">
+            Emon IT<span class="ml-1 font-light text-white/50">Centre</span>
+          </span>
+        </a>
+
+        <!-- Desktop links -->
+        <nav class="hidden items-center gap-9 md:flex" aria-label="Primary">
+          <a href="#services" class="nav-link text-[13px] font-medium text-white/60 transition hover:text-white">Services</a>
+          <a href="#team" class="nav-link text-[13px] font-medium text-white/60 transition hover:text-white">Team</a>
+          <a href="#contact" class="nav-link text-[13px] font-medium text-white/60 transition hover:text-white">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <a href="#contact" class="hidden items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-[13px] font-medium text-white transition hover:border-accent/50 hover:bg-accent/10 sm:inline-flex">
+            Let's talk
+            <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7M8 7h9v9" />
+            </svg>
+          </a>
+
+          <!-- Mobile toggle -->
+          <button id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Toggle menu"
+                  class="grid h-9 w-9 place-items-center rounded-xl border border-white/10 bg-white/[0.03] text-white/80 transition hover:bg-white/[0.07] md:hidden">
+            <svg id="menuIcon" viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile panel -->
+      <div id="mobileMenu" class="md:hidden">
+        <div class="mt-2 rounded-2xl border border-white/10 bg-[#08080f]/95 p-2 backdrop-blur-xl">
+          <a href="#services" class="block rounded-xl px-4 py-3 text-sm text-white/70 transition hover:bg-white/5 hover:text-white">Services</a>
+          <a href="#team" class="block rounded-xl px-4 py-3 text-sm text-white/70 transition hover:bg-white/5 hover:text-white">Team</a>
+          <a href="#contact" class="block rounded-xl px-4 py-3 text-sm text-white/70 transition hover:bg-white/5 hover:text-white">Contact</a>
+          <a href="#contact" class="mt-1 block rounded-xl bg-gradient-to-r from-[#8B7CFF] to-[#4DE1FF] px-4 py-3 text-center text-sm font-semibold text-ink">Get in touch</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+
+    <!-- ===== Hero ===== -->
+    <section id="home" class="relative overflow-hidden pb-16 pt-36 sm:pb-24 sm:pt-44">
+      <!-- decorative rings -->
+      <div class="pointer-events-none absolute left-1/2 top-24 -z-10 hidden h-[720px] w-[720px] -translate-x-1/2 lg:block" aria-hidden="true">
+        <div class="absolute inset-0 rounded-full border border-white/[0.05]"></div>
+        <div class="absolute inset-[90px] rounded-full border border-white/[0.04]"></div>
+        <div class="absolute inset-0 animate-spin-slow rounded-full">
+          <span class="absolute left-1/2 top-0 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-neon shadow-[0_0_18px_4px_rgba(77,225,255,.55)]"></span>
+        </div>
+        <div class="spin-reverse absolute inset-[90px] rounded-full">
+          <span class="absolute left-1/2 top-0 h-1 w-1 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent-soft shadow-[0_0_16px_3px_rgba(124,109,255,.6)]"></span>
+        </div>
+      </div>
+
+      <div class="mx-auto max-w-6xl px-6 text-center">
+        <div data-reveal>
+          <span class="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-[10px] font-medium uppercase tracking-[0.2em] text-white/55 backdrop-blur">
+            <span class="relative flex h-1.5 w-1.5">
+              <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70"></span>
+              <span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+            </span>
+            Booking new projects · Q1 2027
+          </span>
+        </div>
+
+        <h1 data-reveal style="--d:90ms"
+            class="mx-auto mt-7 max-w-4xl font-display text-[clamp(2.6rem,6.6vw,5.4rem)] font-semibold leading-[0.98] tracking-[-0.035em] text-white">
+          Digital products,<br class="hidden sm:block" />
+          engineered to <span class="font-serif italic font-normal tracking-[-0.01em] text-shine">outperform</span><span class="font-serif text-white/80">.</span>
+        </h1>
+
+        <p data-reveal style="--d:180ms"
+           class="mx-auto mt-7 max-w-2xl text-[15px] leading-relaxed text-white/50 sm:text-lg">
+          Emon IT Centre is an independent design &amp; engineering studio crafting
+          high-performance brands, websites, and product experiences for teams
+          who refuse to blend in.
+        </p>
+
+        <div data-reveal style="--d:250ms" class="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
+          <a href="#contact" class="btn-primary group relative inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-full px-8 py-3.5 text-sm font-semibold sm:w-auto">
+            <span class="relative z-10">Get in touch</span>
+            <svg class="relative z-10 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </a>
+          <a href="#team" class="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/12 bg-white/[0.02] px-8 py-3.5 text-sm font-medium text-white/80 transition hover:border-white/25 hover:bg-white/[0.05] hover:text-white sm:w-auto">
+            Meet the team
+          </a>
+        </div>
+
+        <p data-reveal style="--d:320ms" class="mx-auto mt-5 max-w-xs text-[10px] uppercase leading-relaxed tracking-[0.14em] text-white/30 sm:max-w-none sm:text-[11px] sm:tracking-[0.18em]">
+          <span class="sm:hidden">30-min intro call · No pressure</span>
+          <span class="hidden sm:inline">30-minute intro call · No pitch decks, no pressure</span>
+        </p>
+      </div>
+
+      <!-- Stats bar -->
+      <div class="mx-auto mt-16 max-w-3xl px-6 sm:mt-20">
+        <div data-reveal class="glass grid grid-cols-3 divide-x divide-white/[0.07] rounded-2xl px-2 py-6 sm:py-7">
+          <div class="px-2 text-center">
+            <div class="font-display text-2xl font-semibold tracking-tight text-white sm:text-4xl">
+              <span data-count="48">0</span><span class="text-accent-soft">+</span>
+            </div>
+            <div class="mt-1.5 text-[9px] uppercase tracking-[0.18em] text-white/45 sm:text-[10px]">Products shipped</div>
+          </div>
+          <div class="px-2 text-center">
+            <div class="font-display text-2xl font-semibold tracking-tight text-white sm:text-4xl">
+              <span data-count="12">0</span><span class="ml-0.5 text-accent-soft">yrs</span>
+            </div>
+            <div class="mt-1.5 text-[9px] uppercase tracking-[0.18em] text-white/45 sm:text-[10px]">Of studio craft</div>
+          </div>
+          <div class="px-2 text-center">
+            <div class="font-display text-2xl font-semibold tracking-tight text-white sm:text-4xl">
+              <span data-count="96">0</span><span class="text-accent-soft">%</span>
+            </div>
+            <div class="mt-1.5 text-[9px] uppercase tracking-[0.18em] text-white/45 sm:text-[10px]">Client retention</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Client marquee ===== -->
+    <section aria-label="Selected clients" class="relative border-y border-white/[0.06] bg-white/[0.012] py-7">
+      <div class="overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)] [-webkit-mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
+        <div class="flex w-max animate-marquee">
+          <div class="flex items-center gap-14 pr-14 sm:gap-20 sm:pr-20">
+            <span class="font-display text-xs font-medium uppercase tracking-[0.34em] text-white/30 transition hover:text-white/70">Northwind</span>
+            <span class="font-display text-xs font-medium uppercase tracking-[0.34em] text-white/30 transition hover:text-white/70">Lumen</span>
+            <span class="font-display text-xs font-medium uppercase tracking-[0.34em] text-white/30 transition hover:text-white/70">Atlas Labs</span>
+            <span class="font-display text-xs font-medium uppercase tracking-[0.34em] text-white/30 transition hover:text-white/70">Vertex</span>
+            <span class="font-display text-xs font-medium uppercase tracking-[0.34em] text-white/30 transition hover:text-white/70">Helio</span>
+            <span class="font-display text-xs font-medium uppercase tracking-[0.34em] text-white/30 transition hover:text-white/70">Orbit</span>
+            <span class="font-display text-xs font-medium uppercase tracking-[0.34em] text-white/30 transition hover:text-white/70">Kinetic</span>
+            <span class="font-display text-xs font-medium uppercase tracking-[0.34em] text-white/30 transition hover:text-white/70">Nova</span>
+          </div>
+          <div class="flex items-center gap-14 pr-14 sm:gap-20 sm:pr-20" aria-hidden="true">
+            <span class="font-display text-xs font-medium uppercase tracking-[0.34em] text-white/30">Northwind</span>
+            <span class="font-display text-xs font-medium uppercase tracking-[0.34em] text-white/30">Lumen</span>
+            <span class="font-display text-xs font-medium uppercase tracking-[0.34em] text-white/30">Atlas Labs</span>
+            <span class="font-display text-xs font-medium uppercase tracking-[0.34em] text-white/30">Vertex</span>
+            <span class="font-display text-xs font-medium uppercase tracking-[0.34em] text-white/30">Helio</span>
+            <span class="font-display text-xs font-medium uppercase tracking-[0.34em] text-white/30">Orbit</span>
+            <span class="font-display text-xs font-medium uppercase tracking-[0.34em] text-white/30">Kinetic</span>
+            <span class="font-display text-xs font-medium uppercase tracking-[0.34em] text-white/30">Nova</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Services ===== -->
+    <section id="services" class="relative scroll-mt-28 py-24 sm:py-32">
+      <div class="mx-auto max-w-7xl px-6">
+        <div class="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
+          <div data-reveal class="max-w-2xl">
+            <p class="flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.28em] text-white/45">
+              <span class="h-px w-8 bg-gradient-to-r from-accent to-transparent"></span>
+              02 — Services
+            </p>
+            <h2 class="mt-5 font-display text-3xl font-semibold leading-[1.05] tracking-[-0.03em] text-white sm:text-5xl">
+              Capabilities built for
+              <span class="font-serif italic font-normal text-shine">ambition</span><span class="font-serif text-white/80">.</span>
+            </h2>
+          </div>
+          <p data-reveal style="--d:90ms" class="max-w-sm text-sm leading-relaxed text-white/50">
+            Four disciplines, one senior team. We plug in where it matters and
+            ship work that keeps performing long after launch.
+          </p>
+        </div>
+
+        <div class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <!-- Card 1 -->
+          <article data-reveal class="spot group relative flex flex-col rounded-2xl border border-white/[0.07] bg-white/[0.02] p-6 transition duration-500 hover:-translate-y-1.5 hover:border-white/15">
+            <div class="flex items-start justify-between">
+              <span class="icon-box">
+                <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m12 2.5 9 4.5-9 4.5L3 7l9-4.5Z" />
+                  <path d="m3 12.5 9 4.5 9-4.5" />
+                  <path d="m3 17.5 9 4.5 9-4.5" />
+                </svg>
+              </span>
+              <span class="font-display text-xs tracking-[0.2em] text-white/30">01</span>
+            </div>
+            <h3 class="mt-7 font-display text-[17px] font-medium tracking-tight text-white">Brand Systems</h3>
+            <p class="mt-2.5 text-[13.5px] leading-relaxed text-white/50">
+              Identity, voice, and guidelines that stay coherent from the pitch
+              deck to the product UI.
+            </p>
+          </article>
+
+          <!-- Card 2 -->
+          <article data-reveal style="--d:80ms" class="spot group relative flex flex-col rounded-2xl border border-white/[0.07] bg-white/[0.02] p-6 transition duration-500 hover:-translate-y-1.5 hover:border-white/15">
+            <div class="flex items-start justify-between">
+              <span class="icon-box">
+                <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2.5" y="3.5" width="19" height="13" rx="2" />
+                  <path d="M8.5 20.5h7M12 16.5v4" />
+                </svg>
+              </span>
+              <span class="font-display text-xs tracking-[0.2em] text-white/30">02</span>
+            </div>
+            <h3 class="mt-7 font-display text-[17px] font-medium tracking-tight text-white">Web Design</h3>
+            <p class="mt-2.5 text-[13.5px] leading-relaxed text-white/50">
+              Marketing sites and design systems tuned for clarity, speed, and
+              conversion — not just applause.
+            </p>
+          </article>
+
+          <!-- Card 3 -->
+          <article data-reveal style="--d:160ms" class="spot group relative flex flex-col rounded-2xl border border-white/[0.07] bg-white/[0.02] p-6 transition duration-500 hover:-translate-y-1.5 hover:border-white/15">
+            <div class="flex items-start justify-between">
+              <span class="icon-box">
+                <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m16 18 6-6-6-6" />
+                  <path d="m8 6-6 6 6 6" />
+                </svg>
+              </span>
+              <span class="font-display text-xs tracking-[0.2em] text-white/30">03</span>
+            </div>
+            <h3 class="mt-7 font-display text-[17px] font-medium tracking-tight text-white">Product Engineering</h3>
+            <p class="mt-2.5 text-[13.5px] leading-relaxed text-white/50">
+              Dashboards, portals, and web apps built with React, TypeScript, and
+              a healthy disrespect for bloat.
+            </p>
+          </article>
+
+          <!-- Card 4 -->
+          <article data-reveal style="--d:240ms" class="spot group relative flex flex-col rounded-2xl border border-white/[0.07] bg-white/[0.02] p-6 transition duration-500 hover:-translate-y-1.5 hover:border-white/15">
+            <div class="flex items-start justify-between">
+              <span class="icon-box">
+                <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 3v18h18" />
+                  <path d="m7 15 4-4 3 3 5-6" />
+                </svg>
+              </span>
+              <span class="font-display text-xs tracking-[0.2em] text-white/30">04</span>
+            </div>
+            <h3 class="mt-7 font-display text-[17px] font-medium tracking-tight text-white">Growth &amp; Insights</h3>
+            <p class="mt-2.5 text-[13.5px] leading-relaxed text-white/50">
+              Analytics, SEO, and CRO loops that turn traffic into evidence — and
+              evidence into revenue.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Team ===== -->
+    <section id="team" class="relative scroll-mt-28 border-t border-white/[0.06] py-24 sm:py-32">
+      <div class="mx-auto max-w-7xl px-6">
+        <div class="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
+          <div data-reveal class="max-w-2xl">
+            <p class="flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.28em] text-white/45">
+              <span class="h-px w-8 bg-gradient-to-r from-accent to-transparent"></span>
+              03 — Our Team
+            </p>
+            <h2 class="mt-5 font-display text-3xl font-semibold leading-[1.05] tracking-[-0.03em] text-white sm:text-5xl">
+              The people behind the
+              <span class="font-serif italic font-normal text-shine">pixels</span><span class="font-serif text-white/80">.</span>
+            </h2>
+          </div>
+          <p data-reveal style="--d:90ms" class="max-w-sm text-sm leading-relaxed text-white/50">
+            Small by design. Every project is led by the same senior people who
+            do the work — no handoffs to the B-team.
+          </p>
+        </div>
+
+        <div class="mt-14 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+
+          <!-- Member 1 -->
+          <article data-reveal class="group">
+            <div class="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.02]">
+              <img src="https://i.pravatar.cc/640?img=32" alt="Portrait of Ayesha Rahman"
+                   onerror="this.onerror=null;this.src='https://via.placeholder.com/640x800/0B0B14/7C6DFF?text=Emon+IT';"
+                   loading="lazy" decoding="async"
+                   class="team-img aspect-[4/5] w-full scale-[1.01] object-cover transition duration-700 ease-out group-hover:scale-[1.06]" />
+              <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-transparent opacity-80"></div>
+              <div class="absolute inset-x-3 bottom-3 flex translate-y-3 items-center gap-2 opacity-0 transition duration-500 ease-out group-hover:translate-y-0 group-hover:opacity-100">
+                <a href="#" aria-label="Ayesha Rahman on LinkedIn" class="grid h-9 w-9 place-items-center rounded-full border border-white/15 bg-black/40 text-white/80 backdrop-blur transition hover:border-accent/60 hover:text-white">
+                  <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+                </a>
+                <a href="#" aria-label="Email Ayesha Rahman" class="grid h-9 w-9 place-items-center rounded-full border border-white/15 bg-black/40 text-white/80 backdrop-blur transition hover:border-accent/60 hover:text-white">
+                  <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m4 7 8 6 8-6" /></svg>
+                </a>
+              </div>
+            </div>
+            <h3 class="mt-5 font-display text-[15px] font-medium tracking-tight text-white">Ayesha Rahman</h3>
+            <p class="mt-1 text-[10px] font-medium uppercase tracking-[0.2em] text-accent-soft/80">Founder · Creative Director</p>
+            <p class="mt-2.5 text-[13px] leading-relaxed text-white/50">Turns fuzzy briefs into brands people actually remember.</p>
+          </article>
+
+          <!-- Member 2 -->
+          <article data-reveal style="--d:90ms" class="group">
+            <div class="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.02]">
+              <img src="https://i.pravatar.cc/640?img=12" alt="Portrait of Daniel Okafor"
+                   onerror="this.onerror=null;this.src='https://via.placeholder.com/640x800/0B0B14/7C6DFF?text=Emon+IT';"
+                   loading="lazy" decoding="async"
+                   class="team-img aspect-[4/5] w-full scale-[1.01] object-cover transition duration-700 ease-out group-hover:scale-[1.06]" />
+              <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-transparent opacity-80"></div>
+              <div class="absolute inset-x-3 bottom-3 flex translate-y-3 items-center gap-2 opacity-0 transition duration-500 ease-out group-hover:translate-y-0 group-hover:opacity-100">
+                <a href="#" aria-label="Daniel Okafor on LinkedIn" class="grid h-9 w-9 place-items-center rounded-full border border-white/15 bg-black/40 text-white/80 backdrop-blur transition hover:border-accent/60 hover:text-white">
+                  <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+                </a>
+                <a href="#" aria-label="Email Daniel Okafor" class="grid h-9 w-9 place-items-center rounded-full border border-white/15 bg-black/40 text-white/80 backdrop-blur transition hover:border-accent/60 hover:text-white">
+                  <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m4 7 8 6 8-6" /></svg>
+                </a>
+              </div>
+            </div>
+            <h3 class="mt-5 font-display text-[15px] font-medium tracking-tight text-white">Daniel Okafor</h3>
+            <p class="mt-1 text-[10px] font-medium uppercase tracking-[0.2em] text-accent-soft/80">Lead Engineer</p>
+            <p class="mt-2.5 text-[13px] leading-relaxed text-white/50">Ships fast interfaces that stay fast two years later.</p>
+          </article>
+
+          <!-- Member 3 -->
+          <article data-reveal style="--d:180ms" class="group">
+            <div class="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.02]">
+              <img src="https://i.pravatar.cc/640?img=47" alt="Portrait of Mira Chen"
+                   onerror="this.onerror=null;this.src='https://via.placeholder.com/640x800/0B0B14/7C6DFF?text=Emon+IT';"
+                   loading="lazy" decoding="async"
+                   class="team-img aspect-[4/5] w-full scale-[1.01] object-cover transition duration-700 ease-out group-hover:scale-[1.06]" />
+              <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-transparent opacity-80"></div>
+              <div class="absolute inset-x-3 bottom-3 flex translate-y-3 items-center gap-2 opacity-0 transition duration-500 ease-out group-hover:translate-y-0 group-hover:opacity-100">
+                <a href="#" aria-label="Mira Chen on LinkedIn" class="grid h-9 w-9 place-items-center rounded-full border border-white/15 bg-black/40 text-white/80 backdrop-blur transition hover:border-accent/60 hover:text-white">
+                  <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+                </a>
+                <a href="#" aria-label="Email Mira Chen" class="grid h-9 w-9 place-items-center rounded-full border border-white/15 bg-black/40 text-white/80 backdrop-blur transition hover:border-accent/60 hover:text-white">
+                  <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m4 7 8 6 8-6" /></svg>
+                </a>
+              </div>
+            </div>
+            <h3 class="mt-5 font-display text-[15px] font-medium tracking-tight text-white">Mira Chen</h3>
+            <p class="mt-1 text-[10px] font-medium uppercase tracking-[0.2em] text-accent-soft/80">Product Designer</p>
+            <p class="mt-2.5 text-[13px] leading-relaxed text-white/50">Designs the quiet details that make products feel expensive.</p>
+          </article>
+
+          <!-- Member 4 -->
+          <article data-reveal style="--d:270ms" class="group">
+            <div class="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.02]">
+              <img src="https://i.pravatar.cc/640?img=33" alt="Portrait of Jakir Hossain"
+                   onerror="this.onerror=null;this.src='https://via.placeholder.com/640x800/0B0B14/7C6DFF?text=Emon+IT';"
+                   loading="lazy" decoding="async"
+                   class="team-img aspect-[4/5] w-full scale-[1.01] object-cover transition duration-700 ease-out group-hover:scale-[1.06]" />
+              <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-transparent opacity-80"></div>
+              <div class="absolute inset-x-3 bottom-3 flex translate-y-3 items-center gap-2 opacity-0 transition duration-500 ease-out group-hover:translate-y-0 group-hover:opacity-100">
+                <a href="#" aria-label="Jakir Hossain on LinkedIn" class="grid h-9 w-9 place-items-center rounded-full border border-white/15 bg-black/40 text-white/80 backdrop-blur transition hover:border-accent/60 hover:text-white">
+                  <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+                </a>
+                <a href="#" aria-label="Email Jakir Hossain" class="grid h-9 w-9 place-items-center rounded-full border border-white/15 bg-black/40 text-white/80 backdrop-blur transition hover:border-accent/60 hover:text-white">
+                  <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m4 7 8 6 8-6" /></svg>
+                </a>
+              </div>
+            </div>
+            <h3 class="mt-5 font-display text-[15px] font-medium tracking-tight text-white">Jakir Hossain</h3>
+            <p class="mt-1 text-[10px] font-medium uppercase tracking-[0.2em] text-accent-soft/80">Strategy &amp; Growth</p>
+            <p class="mt-2.5 text-[13px] leading-relaxed text-white/50">Connects what we build to the numbers that keep clients around.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section id="contact" class="relative scroll-mt-28 border-t border-white/[0.06] py-24 sm:py-32">
+      <div class="mx-auto max-w-7xl px-6">
+        <div class="grid gap-14 lg:grid-cols-[0.92fr_1.08fr] lg:gap-20">
+
+          <!-- Left: copy + details -->
+          <div data-reveal>
+            <p class="flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.28em] text-white/45">
+              <span class="h-px w-8 bg-gradient-to-r from-accent to-transparent"></span>
+              04 — Contact
+            </p>
+            <h2 class="mt-5 font-display text-3xl font-semibold leading-[1.05] tracking-[-0.03em] text-white sm:text-5xl">
+              Let's build something worth
+              <span class="font-serif italic font-normal text-shine">shipping</span><span class="font-serif text-white/80">.</span>
+            </h2>
+            <p class="mt-6 max-w-md text-sm leading-relaxed text-white/50 sm:text-[15px]">
+              Tell us what you're working on — a new brand, a rebuild, or a
+              product that needs a second set of senior eyes. We reply to every
+              serious enquiry within one business day.
+            </p>
+
+            <div class="mt-10 space-y-3">
+              <a href="mailto:hello@emonitcentre.com" class="group flex items-center gap-4 rounded-2xl border border-white/[0.07] bg-white/[0.02] p-4 transition hover:border-accent/40 hover:bg-white/[0.04]">
+                <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-white/[0.08] bg-accent/10 text-accent-soft transition group-hover:text-white">
+                  <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m4 7 8 6 8-6" /></svg>
+                </span>
+                <span class="min-w-0">
+                  <span class="block text-[9px] font-medium uppercase tracking-[0.22em] text-white/45">Email</span>
+                  <span class="mt-0.5 block truncate text-sm text-white/85 transition group-hover:text-white">hello@emonitcentre.com</span>
+                </span>
+                <svg viewBox="0 0 24 24" class="ml-auto h-4 w-4 shrink-0 text-white/35 transition group-hover:translate-x-0.5 group-hover:text-accent-soft" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+              </a>
+
+              <a href="tel:+8801700000000" class="group flex items-center gap-4 rounded-2xl border border-white/[0.07] bg-white/[0.02] p-4 transition hover:border-accent/40 hover:bg-white/[0.04]">
+                <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-white/[0.08] bg-accent/10 text-accent-soft transition group-hover:text-white">
+                  <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z" /></svg>
+                </span>
+                <span class="min-w-0">
+                  <span class="block text-[9px] font-medium uppercase tracking-[0.22em] text-white/45">Phone</span>
+                  <span class="mt-0.5 block truncate text-sm text-white/85 transition group-hover:text-white">+880 1700 000 000</span>
+                </span>
+                <svg viewBox="0 0 24 24" class="ml-auto h-4 w-4 shrink-0 text-white/35 transition group-hover:translate-x-0.5 group-hover:text-accent-soft" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+              </a>
+
+              <div class="flex items-center gap-4 rounded-2xl border border-white/[0.07] bg-white/[0.02] p-4">
+                <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-white/[0.08] bg-accent/10 text-accent-soft">
+                  <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.6" /></svg>
+                </span>
+                <span>
+                  <span class="block text-[9px] font-medium uppercase tracking-[0.22em] text-white/45">Studio</span>
+                  <span class="mt-0.5 block text-sm text-white/85">Gulshan, Dhaka — working worldwide</span>
+                </span>
+              </div>
+            </div>
+
+            <div class="mt-8 flex items-center gap-2">
+              <a href="#" aria-label="Emon IT Centre on X" class="grid h-10 w-10 place-items-center rounded-full border border-white/10 bg-white/[0.03] text-white/55 transition hover:border-accent/50 hover:text-white">
+                <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M17.6 3h3.2l-7 8 8.2 10h-6.4l-5-6.1L4.8 21H1.6l7.5-8.6L1.2 3h6.6l4.5 5.6L17.6 3Zm-1.1 16h1.8L7.6 4.8H5.7L16.5 19Z" /></svg>
+              </a>
+              <a href="#" aria-label="Emon IT Centre on LinkedIn" class="grid h-10 w-10 place-items-center rounded-full border border-white/10 bg-white/[0.03] text-white/55 transition hover:border-accent/50 hover:text-white">
+                <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M6.9 8.5H3.7V21h3.2V8.5ZM5.3 3a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8ZM21 13.9c0-3.3-1.8-4.9-4.2-4.9-1.9 0-2.8 1.1-3.3 1.8V8.5H10.3V21h3.2v-6.7c0-1.6.7-2.6 2.1-2.6 1.3 0 2 .9 2 2.6V21H21v-7.1Z" /></svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: form -->
+          <div data-reveal style="--d:120ms" class="glow-border relative rounded-3xl bg-white/[0.03] p-6 backdrop-blur-2xl sm:p-9">
+            <div class="mb-7 flex items-center justify-between">
+              <div>
+                <h3 class="font-display text-lg font-medium tracking-tight text-white">Start a project</h3>
+                <p class="mt-1 text-[13px] text-white/45">A few details are enough to get going.</p>
+              </div>
+              <span class="hidden rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[9px] font-medium uppercase tracking-[0.18em] text-white/50 sm:block">Replies in 24h</span>
+            </div>
+
+            <form id="contactForm" class="space-y-4" novalidate>
+              <div class="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label for="name" class="mb-2 block text-[10px] font-medium uppercase tracking-[0.2em] text-white/50">Name</label>
+                  <input id="name" name="name" type="text" required autocomplete="name" placeholder="Your name" class="field" />
+                </div>
+                <div>
+                  <label for="email" class="mb-2 block text-[10px] font-medium uppercase tracking-[0.2em] text-white/50">Email</label>
+                  <input id="email" name="email" type="email" required autocomplete="email" placeholder="you@company.com" class="field" />
+                </div>
+              </div>
+
+              <div class="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label for="company" class="mb-2 block text-[10px] font-medium uppercase tracking-[0.2em] text-white/50">Company <span class="normal-case tracking-normal text-white/35">(optional)</span></label>
+                  <input id="company" name="company" type="text" autocomplete="organization" placeholder="Company name" class="field" />
+                </div>
+                <div>
+                  <label for="budget" class="mb-2 block text-[10px] font-medium uppercase tracking-[0.2em] text-white/50">Budget</label>
+                  <select id="budget" name="budget" class="field">
+                    <option value="">Select a range</option>
+                    <option value="5-15">$5k – $15k</option>
+                    <option value="15-50">$15k – $50k</option>
+                    <option value="50+">$50k +</option>
+                    <option value="tbd">Not sure yet</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="message" class="mb-2 block text-[10px] font-medium uppercase tracking-[0.2em] text-white/50">Project details</label>
+                <textarea id="message" name="message" rows="4" required placeholder="What are you building, and what does success look like?" class="field resize-none"></textarea>
+              </div>
+
+              <button type="submit" id="submitBtn"
+                      class="btn-primary group relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-full px-6 py-3.5 text-sm font-semibold">
+                <span id="submitLabel" class="relative z-10">Send message</span>
+                <svg id="submitIcon" class="relative z-10 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </button>
+
+              <p id="formNotice" role="status" aria-live="polite" class="hidden text-center text-[12px] text-emerald-300"></p>
+
+              <p class="pt-1 text-center text-[11px] leading-relaxed text-white/35">
+                By sending this you agree to be contacted about your enquiry. No newsletters, no spam.
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Closing band ===== -->
+    <section aria-label="Call to action" class="relative overflow-hidden border-t border-white/[0.06] py-20">
+      <div class="pointer-events-none absolute left-1/2 top-1/2 h-[320px] w-[720px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/10 blur-[120px]" aria-hidden="true"></div>
+      <div class="relative mx-auto max-w-4xl px-6 text-center" data-reveal>
+        <p class="text-[10px] font-medium uppercase tracking-[0.3em] text-white/45">One more thing</p>
+        <h2 class="mx-auto mt-4 max-w-3xl font-display text-2xl font-semibold leading-[1.15] tracking-[-0.02em] text-white sm:text-4xl">
+          Great work starts with a
+          <span class="font-serif italic font-normal text-shine">conversation</span>.
+        </h2>
+        <a href="mailto:hello@emonitcentre.com" class="mt-7 inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.03] px-6 py-3 text-sm font-medium text-white/80 transition hover:border-accent/50 hover:bg-accent/10 hover:text-white">
+          hello@emonitcentre.com
+          <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="relative z-10 border-t border-white/[0.06] bg-black/20">
+    <div class="mx-auto max-w-7xl px-6 py-10">
+      <div class="flex flex-col items-center justify-between gap-7 sm:flex-row">
+        <a href="#top" class="group flex items-center gap-3" aria-label="Emon IT Centre — back to top">
+          <span class="grid h-8 w-8 place-items-center rounded-[10px] bg-gradient-to-br from-[#9C8DFF] to-[#4DE1FF]">
+            <svg viewBox="0 0 24 24" class="h-4 w-4 text-[#05050A]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="7.5" opacity=".35" />
+              <path d="M12 12 18.5 6.5" />
+              <circle cx="12" cy="12" r="2" fill="currentColor" stroke="none" />
+            </svg>
+          </span>
+          <span class="font-display text-sm font-semibold tracking-tight text-white">Emon IT<span class="ml-1 font-light text-white/50">Centre</span></span>
+        </a>
+
+        <nav class="flex items-center gap-7 text-[12px] text-white/50" aria-label="Footer">
+          <a href="#services" class="transition hover:text-white">Services</a>
+          <a href="#team" class="transition hover:text-white">Team</a>
+          <a href="#contact" class="transition hover:text-white">Contact</a>
+        </nav>
+
+        <p class="text-center text-[11px] text-white/30 sm:text-right">
+          &copy; <span id="year">2026</span> Emon IT Centre. All rights reserved.
+        </p>
+      </div>
+
+      <div class="mt-8 flex flex-col items-center justify-between gap-3 border-t border-white/[0.05] pt-6 text-[10px] uppercase tracking-[0.2em] text-white/20 sm:flex-row">
+        <span>Design &amp; engineering, in-house</span>
+        <span>Dhaka · Worldwide</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== Scripts ===== -->
+  <script>
+    (() => {
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* ---------- Sticky nav state ---------- */
+      const navInner = document.getElementById('navInner');
+      const onScroll = () => navInner.classList.toggle('nav-scrolled', window.scrollY > 16);
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      /* ---------- Mobile menu ---------- */
+      const menuBtn = document.getElementById('menuBtn');
+      const menu = document.getElementById('mobileMenu');
+      const menuIcon = document.getElementById('menuIcon');
+      const setMenu = (open) => {
+        menu.classList.toggle('open', open);
+        menuBtn.setAttribute('aria-expanded', String(open));
+        menuIcon.innerHTML = open
+          ? '<path d="M6 6l12 12M18 6L6 18"/>'
+          : '<path d="M4 7h16M4 12h16M4 17h16"/>';
+      };
+      menuBtn.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+      menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && menu.classList.contains('open')) setMenu(false);
+      });
+
+      /* ---------- Reveal on scroll ---------- */
+      const revealEls = document.querySelectorAll('[data-reveal]');
+      if (!reduceMotion && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+        revealEls.forEach((el) => io.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('in'));
+      }
+
+      /* ---------- Number count-up ---------- */
+      const animateCount = (el) => {
+        const target = Number(el.dataset.count || 0);
+        if (reduceMotion || !target) { el.textContent = target; return; }
+        const duration = 1500;
+        const start = performance.now();
+        const step = (now) => {
+          const p = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.round(target * eased);
+          if (p < 1) requestAnimationFrame(step);
+          else el.textContent = target;
+        };
+        requestAnimationFrame(step);
+      };
+      const counters = document.querySelectorAll('[data-count]');
+      if ('IntersectionObserver' in window) {
+        const co = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              animateCount(entry.target);
+              co.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.6 });
+        counters.forEach((el) => co.observe(el));
+      } else {
+        counters.forEach(animateCount);
+      }
+
+      /* ---------- Card spotlight ---------- */
+      document.querySelectorAll('.spot').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+        });
+      });
+
+      /* ---------- Cursor glow (pointer devices only) ---------- */
+      const glow = document.getElementById('glow');
+      if (glow && !reduceMotion && window.matchMedia('(pointer: fine)').matches) {
+        let tx = window.innerWidth / 2, ty = window.innerHeight / 2;
+        let cx = tx, cy = ty;
+        window.addEventListener('pointermove', (e) => {
+          tx = e.clientX; ty = e.clientY;
+          glow.style.opacity = '1';
+        }, { passive: true });
+        const tick = () => {
+          cx += (tx - cx) * 0.12;
+          cy += (ty - cy) * 0.12;
+          glow.style.transform = `translate(${cx}px, ${cy}px) translate(-50%, -50%)`;
+          requestAnimationFrame(tick);
+        };
+        tick();
+      }
+
+      /* ---------- Contact form ---------- */
+      const form = document.getElementById('contactForm');
+      const submitBtn = document.getElementById('submitBtn');
+      const submitLabel = document.getElementById('submitLabel');
+      const submitIcon = document.getElementById('submitIcon');
+      const notice = document.getElementById('formNotice');
+      let resetTimer = null;
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.style.filter = 'saturate(.7)';
+        submitLabel.textContent = 'Sending…';
+        submitIcon.classList.add('animate-spin');
+
+        // Front-end demo only — swap for your real endpoint.
+        setTimeout(() => {
+          form.reset();
+          submitBtn.disabled = false;
+          submitBtn.style.filter = '';
+          submitLabel.textContent = 'Send message';
+          submitIcon.classList.remove('animate-spin');
+          notice.textContent = 'Thanks! Your message is on its way — we’ll reply within one business day.';
+          notice.classList.remove('hidden');
+          clearTimeout(resetTimer);
+          resetTimer = setTimeout(() => notice.classList.add('hidden'), 6000);
+        }, 900);
+      });
+
+      /* ---------- Year ---------- */
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>

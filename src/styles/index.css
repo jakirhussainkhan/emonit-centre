@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+ * Design tokens ported from reference/prototype.html.
+ * Kept as plain :root variables (single source of truth for custom CSS) and
+ * mirrored in @theme so Tailwind can generate utilities like bg-ink/text-accent.
+ * ------------------------------------------------------------------------- */
+:root {
+  --color-ink: #05050A;
+  --color-panel: #0A0A12;
+  --color-accent: #7C6DFF;
+  --color-accent-soft: #A99CFF;
+  --color-neon: #4DE1FF;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Sora', 'Inter', sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --dur-marquee: 38s;
+  --dur-spin-slow: 40s;
+  --dur-spin-reverse: 26s;
+}
+
+@theme {
+  --color-ink: #05050A;
+  --color-panel: #0A0A12;
+  --color-accent: #7C6DFF;
+  --color-accent-soft: #A99CFF;
+  --color-neon: #4DE1FF;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Sora', 'Inter', sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --animate-marquee: marquee var(--dur-marquee) linear infinite;
+  --animate-spin-slow: spinSlow var(--dur-spin-slow) linear infinite;
+  --animate-spin-reverse: spinReverse var(--dur-spin-reverse) linear infinite;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes spinSlow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spinReverse {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(-360deg);
+  }
+}
+
+@layer base {
+  body {
+    background: var(--color-ink);
+    color: rgba(255, 255, 255, 0.7);
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
