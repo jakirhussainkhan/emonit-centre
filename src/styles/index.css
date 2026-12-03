@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@source not "../../reference";
 
 /* ---------------------------------------------------------------------------
  * Design tokens ported from reference/prototype.html.
