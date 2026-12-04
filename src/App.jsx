@@ -2,6 +2,7 @@ import AmbientBackground from './components/layout/AmbientBackground'
 import Footer from './components/layout/Footer'
 import Navbar from './components/layout/Navbar'
 import PlaceholderBanner from './components/layout/PlaceholderBanner'
+import ClosingCTA from './components/sections/ClosingCTA'
 import ContactSection from './components/sections/ContactSection'
 import Hero from './components/sections/Hero'
 import ServicesSection from './components/sections/ServicesSection'
@@ -18,6 +19,7 @@ export default function App() {
         <ServicesSection />
         <TeamSection />
         <ContactSection />
+        <ClosingCTA />
       </main>
       <Footer />
     </>

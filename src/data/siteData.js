@@ -44,6 +44,12 @@
  * @property {string} sections.contact.form.privacyNote
  * @property {string} sections.contact.form.subject
  * @property {Array<{ value: string, label: string }>} sections.contact.form.budgetOptions
+ * @property {Object} sections.closingCta
+ * @property {string} sections.closingCta.eyebrow
+ * @property {string} sections.closingCta.titlePre
+ * @property {string} sections.closingCta.emphasis
+ * @property {string} sections.closingCta.titlePost
+ * @property {string} sections.closingCta.buttonLabel
  * @property {'placeholder' | 'final'} status
  */
 
@@ -115,6 +121,13 @@ export const siteData = {
           { value: 'tbd', label: 'Not sure yet' },
         ],
       },
+    },
+    closingCta: {
+      eyebrow: 'One more thing',
+      titlePre: 'Great work starts with a ',
+      emphasis: 'conversation',
+      titlePost: '.',
+      buttonLabel: 'hello@emonitcentre.com',
     },
   },
   status: 'placeholder',
