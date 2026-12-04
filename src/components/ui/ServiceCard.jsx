@@ -18,14 +18,14 @@ export default function ServiceCard({ service }) {
         <span className="icon-box">
           <Icon />
         </span>
-        <span className="font-display text-xs tracking-[0.2em] text-white/30">
+        <span className="font-display text-xs tracking-[0.2em] text-white/50">
           {service.order}
         </span>
       </div>
       <h3 className="mt-7 font-display text-[17px] font-medium tracking-tight text-white">
         {service.title}
       </h3>
-      <p className="mt-2.5 text-[13.5px] leading-relaxed text-white/50">
+      <p className="mt-2.5 text-[13.5px] leading-relaxed text-white/70">
         {service.description}
       </p>
     </article>

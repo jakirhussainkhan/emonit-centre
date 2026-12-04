@@ -10,7 +10,7 @@ export default function SectionHeading({
   return (
     <div className="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
       <ScrollReveal className="max-w-2xl">
-        <p className="flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.28em] text-white/45">
+        <p className="flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.28em] text-white/60">
           <span className="h-px w-8 bg-gradient-to-r from-accent to-transparent"></span>
           {eyebrow}
         </p>
@@ -21,7 +21,7 @@ export default function SectionHeading({
         </h2>
       </ScrollReveal>
       <ScrollReveal delay={90} className="max-w-sm">
-        <p className="text-sm leading-relaxed text-white/50">{description}</p>
+        <p className="text-sm leading-relaxed text-white/70">{description}</p>
       </ScrollReveal>
     </div>
   )

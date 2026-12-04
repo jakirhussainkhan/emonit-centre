@@ -3,7 +3,7 @@ import { siteData } from '../../data/siteData.js'
 import { submitContactForm } from '../../lib/submitContactForm.js'
 
 const labelClass =
-  'mb-2 block text-[10px] font-medium uppercase tracking-[0.2em] text-white/50'
+  'mb-2 block text-[10px] font-medium uppercase tracking-[0.2em] text-white/70'
 
 export default function ContactForm() {
   const copy = siteData.sections.contact.form
@@ -52,10 +52,10 @@ export default function ContactForm() {
           <h3 className="font-display text-lg font-medium tracking-tight text-white">
             {copy.title}
           </h3>
-          <p className="mt-1 text-[13px] text-white/45">{copy.subtitle}</p>
+          <p className="mt-1 text-[13px] text-white/60">{copy.subtitle}</p>
         </div>
         {copy.slaBadge && (
-          <span className="hidden rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[9px] font-medium uppercase tracking-[0.18em] text-white/50 sm:block">
+          <span className="hidden rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[9px] font-medium uppercase tracking-[0.18em] text-white/70 sm:block">
             {copy.slaBadge}
           </span>
         )}
@@ -103,7 +103,7 @@ export default function ContactForm() {
           <div>
             <label htmlFor="company" className={labelClass}>
               Company{' '}
-              <span className="normal-case tracking-normal text-white/35">
+              <span className="normal-case tracking-normal text-white/60">
                 (optional)
               </span>
             </label>
@@ -203,7 +203,7 @@ export default function ContactForm() {
           )}
         </div>
 
-        <p className="pt-1 text-center text-[11px] leading-relaxed text-white/35">
+        <p className="pt-1 text-center text-[11px] leading-relaxed text-white/60">
           {copy.privacyNote}
         </p>
       </form>

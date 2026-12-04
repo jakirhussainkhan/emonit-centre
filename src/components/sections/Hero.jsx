@@ -45,7 +45,7 @@ export default function Hero() {
         </ScrollReveal>
 
         <ScrollReveal delay={180}>
-          <p className="mx-auto mt-7 max-w-2xl text-[15px] leading-relaxed text-white/50 sm:text-lg">
+          <p className="mx-auto mt-7 max-w-2xl text-[15px] leading-relaxed text-white/70 sm:text-lg">
             {hero.subhead}
           </p>
         </ScrollReveal>
@@ -80,7 +80,7 @@ export default function Hero() {
         </ScrollReveal>
 
         <ScrollReveal delay={320}>
-          <p className="mx-auto mt-5 max-w-xs text-[10px] uppercase leading-relaxed tracking-[0.14em] text-white/30 sm:max-w-none sm:text-[11px] sm:tracking-[0.18em]">
+          <p className="mx-auto mt-5 max-w-xs text-[10px] uppercase leading-relaxed tracking-[0.14em] text-white/60 sm:max-w-none sm:text-[11px] sm:tracking-[0.18em]">
             {hero.microCopy}
           </p>
         </ScrollReveal>

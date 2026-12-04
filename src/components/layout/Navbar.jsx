@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { navigationData } from '../../data/navigationData'
 import { siteData } from '../../data/siteData'
 import useScrolled from '../../hooks/useScrolled'
@@ -7,6 +7,8 @@ import MobileMenu from './MobileMenu'
 export default function Navbar() {
   const [isMobileOpen, setIsMobileOpen] = useState(false)
   const scrolled = useScrolled(16)
+  const menuRef = useRef(null)
+  const toggleRef = useRef(null)
   const [firstWord, ...restWords] = siteData.name.split(' ')
   const rest = restWords.join(' ')
 
@@ -19,15 +21,25 @@ export default function Navbar() {
       }
     }
 
+    const onPointerDown = (event) => {
+      if (menuRef.current?.contains(event.target)) return
+      if (toggleRef.current?.contains(event.target)) return
+      setIsMobileOpen(false)
+    }
+
     window.addEventListener('keydown', onKeyDown)
+    document.addEventListener('mousedown', onPointerDown)
+    document.addEventListener('touchstart', onPointerDown)
 
     return () => {
       window.removeEventListener('keydown', onKeyDown)
+      document.removeEventListener('mousedown', onPointerDown)
+      document.removeEventListener('touchstart', onPointerDown)
     }
   }, [isMobileOpen])
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
+    <header className="sticky inset-x-0 top-0 z-50">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div
           className={`nav-inner mt-4 flex items-center justify-between rounded-2xl border px-4 py-3 backdrop-blur-xl sm:px-5 ${
@@ -57,7 +69,7 @@ export default function Navbar() {
               {rest && (
                 <>
                   {' '}
-                  <span className="font-light text-white/50">{rest}</span>
+                  <span className="font-light text-white/70">{rest}</span>
                 </>
               )}
             </span>
@@ -96,6 +108,7 @@ export default function Navbar() {
             </a>
 
             <button
+              ref={toggleRef}
               type="button"
               aria-expanded={isMobileOpen}
               aria-controls="mobile-menu"
@@ -132,7 +145,9 @@ export default function Navbar() {
           </div>
         </div>
 
-        <MobileMenu isOpen={isMobileOpen} onClose={() => setIsMobileOpen(false)} />
+        <div ref={menuRef}>
+          <MobileMenu isOpen={isMobileOpen} onClose={() => setIsMobileOpen(false)} />
+        </div>
       </div>
     </header>
   )

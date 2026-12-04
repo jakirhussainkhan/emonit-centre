@@ -82,7 +82,7 @@ function ContentBlock({ member, visibleSkills, headingClass }) {
           ))}
         </div>
       )}
-      <p className="mt-2.5 text-[13px] leading-relaxed text-white/50">{member.bio}</p>
+      <p className="mt-2.5 text-[13px] leading-relaxed text-white/70">{member.bio}</p>
     </>
   )
 }

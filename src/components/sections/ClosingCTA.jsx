@@ -15,7 +15,7 @@ export default function ClosingCTA() {
       ></div>
       <div className="relative mx-auto max-w-4xl px-6 text-center">
         <ScrollReveal>
-          <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-white/45">
+          <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-white/60">
             {copy.eyebrow}
           </p>
           <h2 className="mx-auto mt-4 max-w-3xl font-display text-2xl font-semibold leading-[1.15] tracking-[-0.02em] text-white sm:text-4xl">

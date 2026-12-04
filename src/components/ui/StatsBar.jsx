@@ -10,7 +10,7 @@ function Stat({ stat }) {
         <span ref={ref}>{value}</span>
         <span className="text-accent-soft">{stat.suffix}</span>
       </div>
-      <div className="mt-1.5 text-[9px] uppercase tracking-[0.18em] text-white/45 sm:text-[10px]">
+      <div className="mt-1.5 text-[9px] uppercase tracking-[0.18em] text-white/60 sm:text-[10px]">
         {stat.label}
       </div>
     </div>

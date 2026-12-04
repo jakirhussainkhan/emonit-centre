@@ -11,10 +11,13 @@ import TeamSection from './components/sections/TeamSection'
 export default function App() {
   return (
     <>
+      <a href="#main-content" className="skip-link font-sans font-medium">
+        Skip to content
+      </a>
       <AmbientBackground />
       <PlaceholderBanner />
       <Navbar />
-      <main className="relative z-10">
+      <main id="main-content" tabIndex={-1} className="relative z-10 outline-none">
         <Hero />
         <ServicesSection />
         <TeamSection />

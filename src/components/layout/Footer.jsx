@@ -30,7 +30,7 @@ export default function Footer() {
               {rest && (
                 <>
                   {' '}
-                  <span className="font-light text-white/50">{rest}</span>
+                  <span className="font-light text-white/70">{rest}</span>
                 </>
               )}
             </span>
@@ -41,14 +41,14 @@ export default function Footer() {
               <a
                 key={item.id}
                 href={item.href}
-                className="text-[12px] text-white/50 transition hover:text-white"
+                className="text-[12px] text-white/70 transition hover:text-white"
               >
                 {item.label}
               </a>
             ))}
           </nav>
 
-          <p className="text-[12px] text-white/50">
+          <p className="text-[12px] text-white/70">
             © {new Date().getFullYear()} {siteData.name}. All rights reserved.
           </p>
         </div>

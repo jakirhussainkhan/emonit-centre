@@ -13,7 +13,7 @@ export default function PlaceholderBanner() {
       role="alert"
       aria-label="Placeholder content warning"
       data-placeholder-banner
-      className="fixed inset-x-0 top-0 z-50 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 border-b border-amber-600/50 bg-amber-400 px-4 py-2 text-center text-xs font-medium text-ink shadow-lg sm:text-sm"
+      className="relative z-40 flex w-full flex-wrap items-center justify-center gap-x-3 gap-y-1 border-b border-amber-600/50 bg-amber-400 px-4 py-2 text-center text-xs font-medium text-ink shadow-lg sm:text-sm"
     >
       <span>
         ⚠ PLACEHOLDER CONTENT — Not for production. Replace data in src/data/ before deploying.

@@ -38,7 +38,7 @@ export default function ContactDetails({ copy }) {
 
   return (
     <div>
-      <p className="flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.28em] text-white/45">
+      <p className="flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.28em] text-white/60">
         <span className="h-px w-8 bg-gradient-to-r from-accent to-transparent"></span>
         {copy.eyebrow}
       </p>
@@ -49,7 +49,7 @@ export default function ContactDetails({ copy }) {
         </span>
         <span className="font-serif text-white/80">{copy.titlePost}</span>
       </h2>
-      <p className="mt-6 max-w-md text-sm leading-relaxed text-white/50 sm:text-[15px]">
+      <p className="mt-6 max-w-md text-sm leading-relaxed text-white/70 sm:text-[15px]">
         {copy.description}
       </p>
 
@@ -74,7 +74,7 @@ export default function ContactDetails({ copy }) {
             </svg>
           </span>
           <span className="min-w-0">
-            <span className="block text-[9px] font-medium uppercase tracking-[0.22em] text-white/45">
+            <span className="block text-[9px] font-medium uppercase tracking-[0.22em] text-white/60">
               Email
             </span>
             <span className="mt-0.5 block truncate text-sm text-white/85 transition group-hover:text-white">
@@ -83,7 +83,7 @@ export default function ContactDetails({ copy }) {
           </span>
           <svg
             viewBox="0 0 24 24"
-            className="ml-auto h-4 w-4 shrink-0 text-white/35 transition group-hover:translate-x-0.5 group-hover:text-accent-soft"
+            className="ml-auto h-4 w-4 shrink-0 text-white/50 transition group-hover:translate-x-0.5 group-hover:text-accent-soft"
             fill="none"
             stroke="currentColor"
             strokeWidth="1.8"
@@ -114,7 +114,7 @@ export default function ContactDetails({ copy }) {
             </svg>
           </span>
           <span className="min-w-0">
-            <span className="block text-[9px] font-medium uppercase tracking-[0.22em] text-white/45">
+            <span className="block text-[9px] font-medium uppercase tracking-[0.22em] text-white/60">
               Phone
             </span>
             <span className="mt-0.5 block truncate text-sm text-white/85 transition group-hover:text-white">
@@ -123,7 +123,7 @@ export default function ContactDetails({ copy }) {
           </span>
           <svg
             viewBox="0 0 24 24"
-            className="ml-auto h-4 w-4 shrink-0 text-white/35 transition group-hover:translate-x-0.5 group-hover:text-accent-soft"
+            className="ml-auto h-4 w-4 shrink-0 text-white/50 transition group-hover:translate-x-0.5 group-hover:text-accent-soft"
             fill="none"
             stroke="currentColor"
             strokeWidth="1.8"
@@ -152,7 +152,7 @@ export default function ContactDetails({ copy }) {
             </svg>
           </span>
           <span className="min-w-0">
-            <span className="block text-[9px] font-medium uppercase tracking-[0.22em] text-white/45">
+            <span className="block text-[9px] font-medium uppercase tracking-[0.22em] text-white/60">
               Studio
             </span>
             <span className="mt-0.5 block truncate text-sm text-white/85">
